@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PlacementPrep - Resume Creator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/styles.css" />
+</head>
+
+<body>
+    <div id="sidebar-mount"></div>
+    <div class="main-content">
+        <div id="topbar-mount"></div>
+        <div class="page-content">
+            <div class="page-header">
+                <div>
+                    <div class="page-title">Resume Creator</div>
+                    <div class="page-subtitle">Build a professional resume using AI prompts</div>
+                </div>
+            </div>
+
+            <div class="two-col" style="grid-template-columns:1fr 1.5fr">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">Resume Details</div>
+                    </div>
+                    <div class="card-body flex flex-col gap-md">
+                        <div><label class="block text-sm font-medium mb-xs">Full Name</label><input id="rc-name"
+                                class="input" placeholder="e.g. Rahul Singh" /></div>
+                        <div><label class="block text-sm font-medium mb-xs">Target Role</label><input id="rc-role"
+                                class="input" placeholder="e.g. Frontend Developer" /></div>
+                        <div><label class="block text-sm font-medium mb-xs">Experience / Key Projects</label><textarea
+                                id="rc-experience" class="input" style="min-height:100px"
+                                placeholder="Briefly describe your work history or projects..."></textarea></div>
+                        <div><label class="block text-sm font-medium mb-xs">Key Skills</label><input id="rc-skills"
+                                class="input" placeholder="e.g. React, Node.js, Python, SQL" /></div>
+                        <button class="btn btn-primary py-md" onclick="createResume()">Generate Resume Content</button>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">Output Preview</div>
+                        <button class="btn btn-sm btn-outline" onclick="copyResume()">Copy Content</button>
+                    </div>
+                    <div id="rc-preview" class="card-body"
+                        style="background:var(--bg-secondary);border-radius:var(--border-radius);min-height:400px;font-family:'Courier New', Courier, monospace;font-size:0.9rem;line-height:1.6;white-space:pre-wrap;padding:30px">
+                        Fill in the details and click generate to see your professional resume content here.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/ollama.js"></script>
+    <script src="js/core.js"></script>
+    <script src="js/resume.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            initLayout('resume-creator');
+        });
+    </script>
+</body>
+
+</html>

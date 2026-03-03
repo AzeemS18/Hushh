@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PlacementPrep - Mock Interview</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/styles.css" />
+    <!-- CodeMirror for interview coding round -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/theme/dracula.min.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/javascript/javascript.js"></script>
+</head>
+
+<body>
+    <div id="sidebar-mount"></div>
+    <div class="main-content">
+        <div id="topbar-mount"></div>
+        <div class="page-content">
+            <div id="ivt-setup" class="card" style="max-width:600px;margin:20px auto">
+                <div class="card-header">
+                    <div class="card-title">Interview Setup</div>
+                </div>
+                <div class="card-body flex flex-col gap-md">
+                    <div>
+                        <label class="block text-sm font-medium mb-xs">Candidate Name</label>
+                        <input id="ivt-name" class="input" placeholder="e.g. Rahul Singh" />
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-xs">Role Target</label>
+                        <select id="ivt-role" class="input">
+                            <option value="sde1">Software Engineer 1 (SDE-1)</option>
+                            <option value="frontend">Frontend Developer</option>
+                            <option value="backend">Backend Developer</option>
+                            <option value="fullstack">Full Stack Developer</option>
+                        </select>
+                    </div>
+                    <div class="flex items-center gap-sm">
+                        <input type="checkbox" id="ivt-it-mode" checked />
+                        <label for="ivt-it-mode" class="text-sm">Include Coding Round</label>
+                    </div>
+                    <button class="btn btn-primary w-full py-md" onclick="startInterview()">Start Live
+                        Interview</button>
+                    <button class="btn btn-outline w-full py-sm" onclick="startInterview(true)">Self Assessment (MCQ
+                        Only)</button>
+                </div>
+            </div>
+
+            <div id="ivt-test" style="display:none">
+                <div class="two-col" style="grid-template-columns:1fr 340px">
+                    <div style="display:flex;flex-direction:column;gap:var(--spacing-lg)">
+                        <div class="card">
+                            <div class="card-header">
+                                <span id="ivt-round-badge" class="badge badge-primary">Round 1</span>
+                                <span id="ivt-timer" class="text-xs font-mono ml-auto"
+                                    style="background:var(--gray-100);padding:4px 8px;border-radius:4px">Remaining:
+                                    15:00</span>
+                            </div>
+                            <div class="card-body">
+                                <div id="ivt-question-box"
+                                    style="font-size:1.125rem;font-weight:600;line-height:1.6;margin-bottom:20px">
+                                    Loading interviewer...</div>
+                                <div id="ivt-options-box" style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+                                </div>
+                                <div id="ivt-coding-box"
+                                    style="display:none;margin-top:20px;border:1px solid var(--border-color);border-radius:var(--border-radius)">
+                                    <div id="ivt-editor-mount"></div>
+                                </div>
+                            </div>
+                            <div class="card-footer bg-gray-50 flex justify-between">
+                                <button id="ivt-hint-btn" class="btn btn-outline btn-sm" onclick="ivGetHint()">Need a
+                                    Hint?</button>
+                                <button id="ivt-next-btn" class="btn btn-primary" onclick="ivSubmitAnswer()"
+                                    disabled>Confirm Answer</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex flex-col gap-md">
+                        <div class="card">
+                            <div class="card-header">
+                                <div class="card-title">Interviewer Notes</div>
+                            </div>
+                            <div id="ivt-interviewer-feedback" class="card-body text-sm italic text-muted">Interview in
+                                progress...</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="ivt-result" class="card" style="display:none;max-width:700px;margin:20px auto">
+                <div class="card-header">
+                    <div class="card-title">Interview Performance Report</div>
+                    <button class="btn btn-sm btn-outline" onclick="ivReset()">Restart</button>
+                </div>
+                <div class="card-body" id="ivt-result-body"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/ollama.js"></script>
+    <script src="js/core.js"></script>
+    <script src="js/interview.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            initLayout('interview');
+        });
+    </script>
+</body>
+
+</html>

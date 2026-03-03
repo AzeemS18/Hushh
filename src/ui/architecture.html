@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Placement Prep Platform</title>
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Courier New', monospace;
+            background: #f5f5f5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            color: #111;
+        }
+
+        .platform {
+            border: 1px solid #999;
+            padding: 24px 28px 28px;
+            background: #fff;
+            width: 600px;
+        }
+
+        .platform-title {
+            text-align: center;
+            font-size: 13px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid #999;
+            text-transform: uppercase;
+        }
+
+        /* Top tier: 4 boxes */
+        .tier-top {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 24px;
+            gap: 8px;
+        }
+
+        .box {
+            border: 1px solid #666;
+            padding: 10px 8px;
+            text-align: center;
+            flex: 1;
+            font-size: 11px;
+            line-height: 1.5;
+            background: #fafafa;
+        }
+
+        .box span {
+            display: block;
+            font-weight: bold;
+        }
+
+        /* Connector lines */
+        .connector {
+            position: relative;
+            display: flex;
+            justify-content: center;
+        }
+
+        /* Connector SVG */
+        .connector-svg {
+            display: block;
+            width: 100%;
+            overflow: visible;
+        }
+
+        /* Single vertical line */
+        .v-line {
+            width: 1px;
+            background: #666;
+            margin: 0 auto;
+        }
+
+        .h20 {
+            height: 20px;
+        }
+
+
+        .tier-mid,
+        .tier-bot {
+            display: flex;
+            justify-content: center;
+        }
+
+        .box-wide {
+            border: 1px solid #666;
+            padding: 10px 24px;
+            text-align: center;
+            font-size: 11px;
+            line-height: 1.6;
+            background: #fafafa;
+            min-width: 160px;
+        }
+
+        .box-wide span {
+            display: block;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="platform">
+        <div class="platform-title">Placement Prep Platform</div>
+
+
+        <div class="tier-top">
+            <div class="box"><span>MCP</span>Server</div>
+            <div class="box"><span>MCQ</span>Engine</div>
+            <div class="box"><span>Coding</span>Engine</div>
+            <div class="box"><span>Admin</span>Panel</div>
+        </div>
+
+
+        <div class="v-stub-row">
+            <div class="v-stub">
+                <div class="v-stub-inner"></div>
+            </div>
+            <div class="v-stub">
+                <div class="v-stub-inner"></div>
+            </div>
+            <div class="v-stub">
+                <div class="v-stub-inner"></div>
+            </div>
+            <div class="v-stub">
+                <div class="v-stub-inner"></div>
+            </div>
+        </div>
+
+
+        <div class="h-bar"></div>
+
+
+        <div class="v-line h20"></div>
+
+
+        <div class="tier-mid">
+            <div class="box-wide">
+                <span>REST API</span>
+                + WebSocket
+            </div>
+        </div>
+
+        <!-- Vertical line to DB -->
+        <div class="v-line h20"></div>
+
+        <!-- PostgreSQL + Redis box -->
+        <div class="tier-bot">
+            <div class="box-wide">
+                <span>PostgreSQL</span>
+                + Redis
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

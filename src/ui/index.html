@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PlacementPrep - Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/styles.css" />
+</head>
+
+<body>
+    <div id="sidebar-mount"></div>
+    <div class="main-content">
+        <div id="topbar-mount"></div>
+        <div class="page-content">
+            <div id="view-dashboard">
+                <div class="page-header">
+                    <div>
+                        <div class="page-title">Dashboard</div>
+                        <div class="page-subtitle">Welcome back! Here's your progress overview.</div>
+                    </div>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <div>
+                                <div class="stat-label">Questions Solved</div>
+                                <div class="stat-value">284</div>
+                            </div>
+                            <div class="stat-icon purple">
+                                <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"
+                                    viewBox="0 0 24 24">
+                                    <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="stat-change"><span class="up">↑ 12%</span> from last week</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <div>
+                                <div class="stat-label">MCQ Accuracy</div>
+                                <div class="stat-value">78%</div>
+                            </div>
+                            <div class="stat-icon green">
+                                <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"
+                                    viewBox="0 0 24 24">
+                                    <polyline points="20 6 9 17 4 12" />
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="stat-change"><span class="up">↑ 5%</span> improvement</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <div>
+                                <div class="stat-label">Coding Rank</div>
+                                <div class="stat-value">#142</div>
+                            </div>
+                            <div class="stat-icon blue">
+                                <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"
+                                    viewBox="0 0 24 24">
+                                    <polyline points="16 18 22 12 16 6" />
+                                    <polyline points="8 6 2 12 8 18" />
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="stat-change"><span class="up">↑ 23</span> positions</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <div>
+                                <div class="stat-label">Study Streak</div>
+                                <div class="stat-value">14d</div>
+                            </div>
+                            <div class="stat-icon orange">
+                                <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"
+                                    viewBox="0 0 24 24">
+                                    <polygon
+                                        points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="stat-change">Personal best!</div>
+                    </div>
+                </div>
+
+                <div class="two-col">
+                    <div class="card">
+                        <div class="card-header">
+                            <div>
+                                <div class="card-title">Domain Progress</div>
+                                <div class="card-subtitle">Topics covered across domains</div>
+                            </div>
+                        </div>
+                        <div class="card-body" style="display:flex;flex-direction:column;gap:var(--spacing-lg)">
+                            <!-- Progress bars -->
+                            <div>
+                                <div class="flex justify-between mb-sm"><span
+                                        style="font-size:0.875rem;font-weight:500">DSA</span><span
+                                        class="text-xs text-muted">68%</span></div>
+                                <div class="progress">
+                                    <div class="progress-bar" style="width:68%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between mb-sm"><span
+                                        style="font-size:0.875rem;font-weight:500">System Design</span><span
+                                        class="text-xs text-muted">45%</span></div>
+                                <div class="progress">
+                                    <div class="progress-bar warning" style="width:45%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between mb-sm"><span
+                                        style="font-size:0.875rem;font-weight:500">DBMS & SQL</span><span
+                                        class="text-xs text-muted">82%</span></div>
+                                <div class="progress">
+                                    <div class="progress-bar success" style="width:82%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <div>
+                                <div class="card-title">Recent Activity</div>
+                                <div class="card-subtitle">Your latest actions</div>
+                            </div>
+                        </div>
+                        <div class="card-body" style="padding-top:0;padding-bottom:0">
+                            <!-- Loaded from JS -->
+                            <div class="activity-item">
+                                <div class="activity-dot dot-purple"></div>
+                                <div class="activity-content">
+                                    <div class="activity-text">Solved <strong>Binary Tree Traversal</strong></div>
+                                    <div class="activity-time">2 mins ago</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating Support -->
+    <div id="chat-mount"></div>
+
+    <!-- Scripts -->
+    <script src="js/ollama.js"></script>
+    <script src="js/core.js"></script>
+    <script src="js/placement-guide.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            initLayout('dashboard');
+            initDashboard();
+        });
+    </script>
+</body>
+
+</html>

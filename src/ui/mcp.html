@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PlacementPrep - MCP Server</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/styles.css" />
+</head>
+
+<body>
+    <div id="sidebar-mount"></div>
+    <div class="main-content">
+        <div id="topbar-mount"></div>
+        <div class="page-content">
+            <div class="page-header">
+                <div>
+                    <div class="page-title">MCP Server Management</div>
+                    <div class="page-subtitle">Configure model context protocol servers and tools</div>
+                </div>
+            </div>
+
+            <div class="two-col" style="grid-template-columns:1fr 1fr">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">Registry History</div>
+                    </div>
+                    <div class="card-body" id="mcp-logs-container"
+                        style="background:#1e1e2e;color:#cdd6f4;font-family:'Fira Code', monospace;font-size:0.75rem;height:400px;overflow-y:auto;padding:20px;border-radius:var(--border-radius)">
+                        <div style="color:#a6adc8;opacity:0.5;text-align:center;padding-top:160px">Registry initialized.
+                            Waiting for tool calls...</div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">Connected Tools</div>
+                    </div>
+                    <div class="card-body">
+                        <div style="display:flex;flex-direction:column;gap:12px">
+                            <div
+                                style="padding:12px;border:1px solid var(--border-color);border-radius:8px;display:flex;align-items:center;gap:12px">
+                                <div style="width:10px;height:10px;background:var(--success);border-radius:50%"></div>
+                                <div>
+                                    <div style="font-weight:600;font-size:0.875rem">Ollama (Local)</div>
+                                    <div style="font-size:0.7rem;color:var(--text-muted)">llama3.2 connected</div>
+                                </div>
+                            </div>
+                            <div
+                                style="padding:12px;border:1px solid var(--border-color);border-radius:8px;display:flex;align-items:center;gap:12px">
+                                <div style="width:10px;height:10px;background:var(--success);border-radius:50%"></div>
+                                <div>
+                                    <div style="font-weight:600;font-size:0.875rem">PDF.js Registry</div>
+                                    <div style="font-size:0.7rem;color:var(--text-muted)">v3.11.174</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/core.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            initLayout('mcp');
+        });
+    </script>
+</body>
+
+</html>

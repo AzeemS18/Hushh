@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PlacementPrep - Coding Engine</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/styles.css" />
+    <!-- CodeMirror Assets -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/theme/dracula.min.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/python/python.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/javascript/javascript.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/clike/clike.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/edit/closebrackets.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/edit/matchbrackets.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/comment/comment.js"></script>
+</head>
+
+<body>
+    <div id="sidebar-mount"></div>
+    <div class="main-content">
+        <div id="topbar-mount"></div>
+        <div class="page-content">
+            <div class="page-header">
+                <div>
+                    <div class="page-title">Coding Engine</div>
+                    <div class="page-subtitle">Ollama-powered problems + live code editor</div>
+                </div>
+                <div class="flex gap-sm">
+                    <select id="coding-diff-select"
+                        style="border:1px solid var(--border-color);border-radius:var(--border-radius);padding:9px 14px;font-size:0.875rem;background:var(--bg-primary);color:var(--text-primary)">
+                        <option value="easy">Easy</option>
+                        <option value="medium" selected>Medium</option>
+                        <option value="hard">Hard</option>
+                    </select>
+                    <select id="coding-area-select"
+                        style="border:1px solid var(--border-color);border-radius:var(--border-radius);padding:9px 14px;font-size:0.875rem;background:var(--bg-primary);color:var(--text-primary)">
+                        <option value="Any">Any Topic</option>
+                        <option value="Arrays">Arrays</option>
+                        <option value="Linked Lists">Linked Lists</option>
+                        <option value="Trees">Trees</option>
+                        <option value="Graphs">Graphs</option>
+                        <option value="Dynamic Programming">Dynamic Programming</option>
+                        <option value="Strings">Strings</option>
+                    </select>
+                    <button class="btn btn-primary" onclick="generateCodingProblem()">Generate Problem</button>
+                </div>
+            </div>
+
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--spacing-lg);align-items:start">
+                <!-- LEFT: Problem -->
+                <div class="card" id="coding-problem-area">
+                    <div style="padding:60px;text-align:center;color:var(--text-muted)">
+                        <svg width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.5"
+                            viewBox="0 0 24 24" style="opacity:0.3;margin-bottom:16px">
+                            <polyline points="16 18 22 12 16 6" />
+                            <polyline points="8 6 2 12 8 18" />
+                        </svg>
+                        <div>Select difficulty and click "Generate Problem" to start coding.</div>
+                    </div>
+                </div>
+
+                <!-- RIGHT: Editor -->
+                <div class="card">
+                    <div class="card-header">
+                        <div class="flex items-center gap-md">
+                            <select onchange="changeLang(this.value)"
+                                style="border:none;background:none;font-weight:600;font-size:0.85rem;color:var(--text-primary);cursor:pointer;outline:none">
+                                <option value="python">Python</option>
+                                <option value="javascript">JavaScript</option>
+                                <option value="java">Java</option>
+                                <option value="cpp">C++</option>
+                            </select>
+                            <span class="text-xs text-muted">Auto-saving...</span>
+                        </div>
+                        <div class="flex gap-sm">
+                            <button class="btn btn-sm btn-outline" onclick="codeEditor.setValue('')">Clear</button>
+                            <button class="btn btn-sm btn-primary" onclick="reviewCode()">Review Code</button>
+                        </div>
+                    </div>
+                    <div id="code-editor-mount" style="border-bottom:1px solid var(--border-color)"></div>
+                    <div id="coding-output" class="card-body"
+                        style="background:#181825;color:#cdd6f4;font-family:monospace;font-size:0.8rem;min-height:100px;white-space:pre-wrap;display:none">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/ollama.js"></script>
+    <script src="js/core.js"></script>
+    <script src="js/coding.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            initLayout('coding');
+            initEditor();
+        });
+    </script>
+</body>
+
+</html>

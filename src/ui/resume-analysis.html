@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PlacementPrep - Resume Analysis</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/styles.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script>
+        pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    </script>
+</head>
+
+<body>
+    <div id="sidebar-mount"></div>
+    <div class="main-content">
+        <div id="topbar-mount"></div>
+        <div class="page-content">
+            <div class="page-header">
+                <div>
+                    <div class="page-title">Resume Analysis</div>
+                    <div class="page-subtitle">Get AI-powered feedback on your resume compatibility</div>
+                </div>
+            </div>
+
+            <div class="two-col" style="grid-template-columns:1fr 1.5fr">
+                <!-- Left: Upload -->
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">Upload & Config</div>
+                    </div>
+                    <div class="card-body flex flex-col gap-lg">
+                        <div id="ra-drop-zone"
+                            style="border:2px dashed var(--border-color);border-radius:var(--border-radius-lg);padding:40px 20px;text-align:center;cursor:pointer;background:var(--bg-secondary);transition:all 200ms"
+                            onclick="document.getElementById('ra-pdf-input').click()">
+                            <input type="file" id="ra-pdf-input" hidden accept=".pdf"
+                                onchange="handleFileSelect(this)" />
+                            <div style="font-size:2.5rem;margin-bottom:12px;opacity:0.5">📄</div>
+                            <div id="ra-file-name"
+                                style="font-size:0.875rem;font-weight:500;color:var(--text-secondary)">Click or drag to
+                                upload resume PDF</div>
+                            <div style="font-size:0.75rem;color:var(--text-muted);margin-top:8px">PDF format only (Max
+                                5MB)</div>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium mb-xs">Target Role</label>
+                            <select id="ra-job-select" class="input" onchange="handleJobSelect(this)">
+                                <option value="sde1">Software Engineer 1 (SDE-1)</option>
+                                <option value="frontend">Frontend Developer</option>
+                                <option value="backend">Backend Developer</option>
+                                <option value="fullstack">Full Stack Developer</option>
+                                <option value="data">Data Scientist / Analyst</option>
+                                <option value="custom">-- Provide Custom Job Description --</option>
+                            </select>
+                        </div>
+
+                        <div id="ra-custom-jd-container" style="display:none">
+                            <label class="block text-sm font-medium mb-xs">Custom Job Description</label>
+                            <textarea id="ra-jd" class="input" style="min-height:120px"
+                                placeholder="Paste the job description here..."></textarea>
+                        </div>
+
+                        <button class="btn btn-primary py-md" onclick="analyzeResume()">Analyze Compatibility</button>
+                    </div>
+                </div>
+
+                <!-- Right: Results -->
+                <div class="card" id="ra-results-card" style="display:none">
+                    <div class="card-header">
+                        <div class="card-title">Analysis Report</div>
+                        <div class="badge badge-success">AI Generated</div>
+                    </div>
+                    <div id="ra-results" class="card-body"
+                        style="font-size:0.9rem;line-height:1.7;white-space:pre-wrap"></div>
+                </div>
+
+                <!-- Placeholder -->
+                <div class="card" id="ra-placeholder"
+                    style="display:flex;align-items:center;justify-content:center;color:var(--text-muted)">
+                    <div style="text-align:center;padding:60px">
+                        <svg width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.5"
+                            viewBox="0 0 24 24" style="opacity:0.3;margin-bottom:16px">
+                            <path d="M12 8v4m0 4h.01M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z" />
+                        </svg>
+                        <div>Upload your resume to see the analysis.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/ollama.js"></script>
+    <script src="js/core.js"></script>
+    <script src="js/resume.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            initLayout('resume-analysis');
+        });
+    </script>
+</body>
+
+</html>

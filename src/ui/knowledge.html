@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PlacementPrep - Domain Knowledge</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/styles.css" />
+</head>
+
+<body>
+    <div id="sidebar-mount"></div>
+    <div class="main-content">
+        <div id="topbar-mount"></div>
+        <div class="page-content">
+            <div class="page-header">
+                <div>
+                    <div class="page-title">Domain Knowledge</div>
+                    <div class="page-subtitle">Learn core CS concepts and prepare for technical rounds</div>
+                </div>
+            </div>
+
+            <div class="topics-grid">
+                <div class="topic-card" onclick="explainTopic('Array and String Manipulation')">
+                    <div class="topic-header"><span class="badge badge-primary">DSA</span></div>
+                    <div class="topic-name">Arrays & Strings</div>
+                    <div class="topic-desc">Foundational structures, two pointers, sliding window.</div>
+                </div>
+                <!-- ... other topic cards ... -->
+                <div class="topic-card" onclick="explainTopic('Database Management Systems')">
+                    <div class="topic-header"><span class="badge badge-info">Core CS</span></div>
+                    <div class="topic-name">DBMS & SQL</div>
+                    <div class="topic-desc">Normalisation, indexing, ACID properties, JOINs.</div>
+                </div>
+                <div class="topic-card" onclick="explainTopic('Operating Systems')">
+                    <div class="topic-header"><span class="badge badge-info">Core CS</span></div>
+                    <div class="topic-name">OS Fundamentals</div>
+                    <div class="topic-desc">Process management, memory, deadlocks, virtualization.</div>
+                </div>
+                <div class="topic-card" onclick="explainTopic('System Design Fundamentals')">
+                    <div class="topic-header"><span class="badge badge-warning">Design</span></div>
+                    <div class="topic-name">System Design</div>
+                    <div class="topic-desc">Scalability, load balancing, microservices, CAP theorem.</div>
+                </div>
+            </div>
+
+            <!-- Detail Panel Overlay -->
+            <div id="knowledge-overlay"
+                style="display:none; position:fixed; top:0; left:0; right:0; bottom:0; background:rgba(0,0,0,0.5); z-index:1000; align-items:center; justify-content:center; padding:var(--spacing-xl)">
+                <div class="card"
+                    style="width:100%; max-width:800px; max-height:90vh; display:flex; flex-direction:column">
+                    <div class="card-header">
+                        <div class="card-title" id="knowledge-detail-title">Topic Explanation</div>
+                        <button class="btn btn-sm btn-outline" onclick="closeKnowledgePanel()">Close</button>
+                    </div>
+                    <div id="knowledge-detail-panel" class="card-body" style="overflow-y:auto; flex:1"></div>
+                    <div class="card-footer">
+                        <button class="btn btn-primary" onclick="location.href='mcq.html'">Practice MCQs on this
+                            Topic</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/ollama.js"></script>
+    <script src="js/core.js"></script>
+    <script src="js/knowledge.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            initLayout('knowledge');
+        });
+    </script>
+</body>
+
+</html>
